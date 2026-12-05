@@ -1,0 +1,72 @@
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(220,229,242,.16);
+  background: linear-gradient(145deg, rgba(49,62,91,.58), rgba(17,23,43,.73) 50%, rgba(8,11,24,.82));
+  box-shadow: inset 0 1px rgba(244,238,223,.13), 0 16px 42px rgba(8,11,24,.24);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+.liquid-glass::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(244,238,223,.12), transparent 31% 68%, rgba(169,154,203,.08));
+  content: '';
+  opacity: .72;
+  pointer-events: none;
+}
+.collection-nav {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+  max-width: 1240px;
+  margin: 5vh auto 0;
+  padding: 0 1px 6px;
+  overflow: visible;
+}
+.collection-card {
+  display: grid;
+  min-width: 0;
+  min-height: 128px;
+  align-content: start;
+  justify-items: start;
+  gap: 9px;
+  padding: 16px 15px 13px;
+  border-radius: 14px 3px 14px 3px;
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  transform: perspective(900px) rotateX(var(--glass-tilt-y, 0deg)) rotateY(var(--glass-tilt-x, 0deg));
+  transition: border-color .28s ease, box-shadow .28s ease, background .28s ease, translate .28s var(--ease);
+  touch-action: manipulation;
+}
+.collection-card:hover { translate: 0 -3px; border-color: rgba(220,229,242,.38); box-shadow: inset 0 1px rgba(244,238,223,.18), 0 20px 45px rgba(8,11,24,.36), 0 0 24px rgba(169,154,203,.12); }
+.collection-card:active { translate: 0 0; }
+.collection-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.collection-card.is-active { border-color: rgba(201,143,165,.7); background: linear-gradient(145deg, rgba(73,66,98,.72), rgba(17,23,43,.83) 60%, rgba(8,11,24,.88)); box-shadow: inset 0 1px rgba(244,238,223,.18), 0 0 25px rgba(201,143,165,.13), 0 18px 44px rgba(8,11,24,.3); }
+.collection-card__number { color: var(--rose); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .12em; }
+.collection-card strong { position: relative; z-index: 1; max-width: 18ch; font: 500 clamp(17px,1.45vw,23px)/.97 'Cormorant Garamond', Georgia, serif; }
+.collection-card small { color: rgba(220,229,242,.72); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .045em; }
+.collection-card__count { margin-top: auto; color: rgba(169,154,203,.9); font: 7px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+.collection-card__glint { position: absolute; top: 0; right: 14px; width: 1px; height: 35px; background: linear-gradient(rgba(244,238,223,.55), transparent); opacity: .45; }
+.music-empty.liquid-glass { min-height: 218px; align-content: center; border-radius: 14px 3px 14px 3px; border-block: 1px solid rgba(220,229,242,.16); }
+.track-card { border-radius: 14px 3px 14px 3px; backdrop-filter: blur(12px); }
+.spotify-player { border-radius: 16px 4px 16px 4px; }
+
+@media (max-width: 1000px) {
+  .collection-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 4vh; }
+}
+@media (max-width: 700px) {
+  .collection-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 25px; }
+  .collection-card { min-height: 112px; padding: 13px 12px 11px; }
+  .collection-card strong { font-size: 20px; }
+  .collection-card small { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-card { transform: none !important; transition: none !important; }
+  .collection-card:hover { translate: none; }
+}

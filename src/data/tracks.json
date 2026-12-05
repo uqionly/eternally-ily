@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "collections": [
+    {
+      "id": "somewhere-in-the-quiet",
+      "title": "Somewhere in the Quiet",
+      "genre": "Dark ambient",
+      "tracks": [
+        {
+          "id": "spotify-dark-ambient-playlist",
+          "title": "Dark Ambient Playlist",
+          "artist": "",
+          "contentType": "playlist",
+          "sourceType": "external",
+          "provider": "spotify",
+          "spotifyUrl": "https://open.spotify.com/playlist/7h1NoxhrNz9pdJtpOkm2ms"
+        }
+      ]
+    },
+    {
+      "id": "after-midnight",
+      "title": "After Midnight",
+      "genre": "Dreamlike ambient",
+      "tracks": [
+        {
+          "id": "spotify-distorted-memories",
+          "title": "Distorted Memories",
+          "artist": "Øneheart",
+          "contentType": "track",
+          "sourceType": "external",
+          "provider": "spotify",
+          "spotifyUrl": "https://open.spotify.com/track/1f8JhUb5ou4OMXWRheiy28"
+        }
+      ]
+    },
+    {
+      "id": "things-left-unsaid",
+      "title": "Things Left Unsaid",
+      "genre": "Atmospheric ambient",
+      "tracks": [
+        {
+          "id": "spotify-apathy",
+          "title": "Apathy",
+          "artist": "Øneheart",
+          "contentType": "track",
+          "sourceType": "external",
+          "provider": "spotify",
+          "spotifyUrl": "https://open.spotify.com/track/6WUgqFZhbNRaeBuzG2ahfJ"
+        }
+      ]
+    },
+    {
+      "id": "a-little-further-away",
+      "title": "Drifting Away",
+      "genre": "Ethereal soundscapes",
+      "tracks": [
+        {
+          "id": "spotify-watching-the-stars",
+          "title": "Watching the Stars",
+          "artist": "Øneheart",
+          "contentType": "track",
+          "sourceType": "external",
+          "provider": "spotify",
+          "spotifyUrl": "https://open.spotify.com/track/321PCApeQiLLrf03k83cCb"
+        },
+        {
+          "id": "spotify-are-we-dreaming",
+          "title": "Are We Dreaming?",
+          "artist": "Antent",
+          "contentType": "track",
+          "sourceType": "external",
+          "provider": "spotify",
+          "spotifyUrl": "https://open.spotify.com/track/6cpeggpehiwFF20Ntu57ZT"
+        }
+      ]
+    },
+    {
+      "id": "until-the-morning-comes",
+      "title": "A Softer Kind of Silence",
+      "genre": "Piano ambient",
+      "tracks": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.room--little-things { right: 13%; top: 20%; }
+.visual-muted-blue .destination__glyph { color: var(--blue); }
+.visual-lavender .destination__glyph { color: var(--lavender); }
+.visual-muted-rose .destination__glyph { color: var(--rose); }
+.visual-moon-silver .destination__glyph { color: var(--silver); }
+.visual-starlight-cream .destination__glyph { color: var(--cream); }

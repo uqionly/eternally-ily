@@ -1,0 +1,59 @@
+.world-shell[data-room="observatory"] { height: 100dvh; overflow: hidden; } .world-shell[data-room="observatory"] main { min-height: 0; } .observatory-3d { height: calc(100dvh - 120px); min-height: 0; } .observatory-viewport { height: calc(100% - 1vh); min-height: 0; border-color: rgba(220,229,242,.2); box-shadow: inset 0 0 120px rgba(8,11,24,.52), 0 14px 50px rgba(8,11,24,.45); } .observatory-viewport::before { content: ''; position: absolute; inset: 0; z-index: 1; border: 1px solid rgba(169,154,203,.08); pointer-events: none; } .scene-heading { transition: opacity 1.5s ease, transform 1.5s ease; } .scene-heading h1, .scene-heading > p:last-child { transition: opacity 1.5s ease, transform 1.5s ease; } .scene-heading--settled h1, .scene-heading--settled > p:last-child { opacity: 0 !important; transform: translateY(-9px); } .scene-location { position: absolute; z-index: 4; top: 4vh; right: 5vw; color: rgba(220,229,242,.58); font: 9px 'IBM Plex Mono', monospace; letter-spacing: .15em; text-transform: uppercase; } .scene-location span { margin: 0 7px; color: var(--rose); } .portal-label { backdrop-filter: blur(8px); box-shadow: 0 8px 26px rgba(8,11,24,.25); } .portal-label strong { letter-spacing: -.02em; } .scene-hint { background: rgba(8,11,24,.28); padding: 7px 9px; }
+@media (max-width: 700px) { .world-shell[data-room="observatory"] { height: auto; min-height: 100dvh; overflow: hidden; } .observatory-3d { height: calc(100dvh - 100px); min-height: 0; } .observatory-viewport { height: calc(100% - 1vh); min-height: 560px; } .scene-location { top: 2.8vh; right: 6vw; font-size: 8px; } }
+.mobile-destination-nav { display: none; }
+@media (max-width: 820px) {
+  .mobile-destination-nav { position: absolute; z-index: 6; right: 12px; bottom: 14px; left: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; max-height: 45%; overflow-y: auto; padding: 9px; border: 1px solid rgba(220,229,242,.17); background: rgba(8,11,24,.88); box-shadow: 0 12px 35px rgba(8,11,24,.38); backdrop-filter: blur(10px); }
+  .mobile-destination-nav button { display: flex; min-width: 0; min-height: 48px; gap: 9px; align-items: center; padding: 8px 9px; border: 1px solid rgba(220,229,242,.12); color: var(--cream); background: rgba(17,23,43,.72); text-align: left; }
+  .mobile-destination-nav button:hover, .mobile-destination-nav button:focus-visible { border-color: var(--rose); background: rgba(37,54,83,.88); }
+  .mobile-destination-nav button > span { flex: 0 0 auto; color: var(--rose); font: 8px 'IBM Plex Mono', monospace; }
+  .mobile-destination-nav button strong { font: 500 clamp(14px, 2.4vw, 18px)/1 'Cormorant Garamond', Georgia, serif; }
+}
+
+/* Stable label lanes: portal labels no longer chase projected 3D anchors. */
+.portal-overlay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(112px, 23vw, 310px) minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+  box-sizing: border-box;
+  padding: clamp(112px, 18vh, 176px) 2.25% 7%;
+}
+.portal-label {
+  position: relative;
+  inset: auto;
+  width: min(100%, 248px);
+  min-width: 0;
+  min-height: 66px;
+  align-self: center;
+  justify-self: start;
+  overflow: hidden;
+  transform: none !important;
+  transform-origin: center;
+}
+.portal-label--right { justify-self: end; }
+.portal-label strong { line-height: 1.05; }
+.portal-label small { max-width: 30ch; }
+.portal-overlay:empty { display: none; }
+.observatory-viewport:has(.portal-overlay) .portal-overlay { pointer-events: none; }
+.portal-overlay .portal-label { pointer-events: auto; }
+@media (min-width: 821px) and (max-width: 1040px) {
+  .portal-overlay { grid-template-columns: minmax(0, 1fr) clamp(76px, 15vw, 150px) minmax(0, 1fr); }
+  .portal-label { width: min(100%, 190px); padding: 8px 9px; }
+  .portal-label small { display: none; }
+  .portal-label strong { font-size: 16px; }
+}
+@media (max-width: 820px) {
+  .portal-overlay { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-emblem svg, .profile-emblem__orbit { transition: none !important; }
+}
+
+@media (max-width: 700px) {
+  .welcome { min-height: calc(100svh - 100px); padding: 5vh 6vw 10vh; }
+  .welcome h1 { max-width: 94vw; font-size: clamp(3.2rem, 10.4vw, 4.3rem); line-height: .82; }
+  .welcome__lead { max-width: 27ch; margin-top: 20px; font-size: 20px; line-height: 1.15; }
+  .welcome__copy { max-width: 38ch; margin-top: 14px; font-size: 12px; line-height: 1.65; }
+  .welcome__credit { margin-top: 34px; }
+}
